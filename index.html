@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Personnes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Gestion des Personnes</h1>
+
+    <!-- Bouton thème -->
+    <button id="themeBtn" onclick="toggleTheme()" title="Changer le thème">🌙</button>
+
+    <div class="main-content">
+        <!-- Recherche + formulaire gauche -->
+        <div class="left-panel">
+            <div class="search-section">
+                <h2>Rechercher</h2>
+                <input type="text" id="searchInput" placeholder="ID ou Nom">
+                <button class="search-btn" onclick="searchPerson()">Rechercher</button>
+                <button class="reset-btn" onclick="getPersons()">Réinitialiser</button>
+            </div>
+            <div class="form-section">
+                <h2>Ajouter une personne</h2>
+                <input type="text" id="name" placeholder="Nom" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <button id="submitBtn" onclick="addPerson()">Ajouter</button>
+            </div>
+        </div>
+
+        <!-- Liste à droite -->
+        <div class="right-panel">
+            <div class="list-section">
+                <h2>Liste des personnes</h2>
+                <table id="personTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Modifier la personne</h2>
+        <input type="text" id="editName" placeholder="Nom">
+        <input type="email" id="editEmail" placeholder="Email">
+        <button onclick="updatePerson()">Enregistrer</button>
+    </div>
+</div>
+
+<div id="toastContainer"></div>
+<script src="script.js"></script>
+</body>
+</html>
